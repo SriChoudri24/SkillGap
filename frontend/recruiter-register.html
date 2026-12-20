@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Registration | SkillGap</title>
+    <link rel="stylesheet" href="recruiter-register.css">
+</head>
+<body>
+
+    <main class="register-container">
+        <h1>Join SkillGap</h1>
+        <p>Create your recruiter account</p>
+
+        <form id="recruiter-register-form">
+
+            <h3>Recruiter Details</h3>
+
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="text" id="first-name" placeholder="First Name">
+            <input type="text" id="last-name" placeholder="Last Name">
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <input type="text" id="phone" placeholder="Phone Number">
+
+            <h3>Company Details</h3>
+
+            <input type="text" id="company-name" placeholder="Company Name" required>
+            <input type="text" id="company-location" placeholder="Company Location">
+            <input type="url" id="company-website" placeholder="Company Website">
+            <input type="text" id="company-cin" placeholder="Company CIN">
+            <input type="text" id="company-gstin" placeholder="Company GSTIN">
+
+            <button type="submit" id="register-button">
+                Create Recruiter Account
+            </button>
+
+            <p id="register-message"></p>
+        </form>
+
+        <p>Already registered? <a href="recruiter.html">Login</a></p>
+    </main>
+
+    <script src="recruiter-register.js"></script>
+</body>
+</html>

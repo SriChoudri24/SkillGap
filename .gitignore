@@ -1,0 +1,23 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environment
+venv/
+env/
+
+# Environment variables
+.env
+
+# Django
+staticfiles/
+media/
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

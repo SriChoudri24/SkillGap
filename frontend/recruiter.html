@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillGap Recruiter Dashboard</title>
+    <link rel="stylesheet" href="recruiter.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2 class="logo">Skill<span>Gap</span></h2>
+            <p class="sidebar-title">RECRUITER</p>
+
+            <nav>
+                <button class="nav-button active" data-section="dashboard-section">Dashboard</button>
+                <button class="nav-button" data-section="jobs-section">My Jobs</button>
+                <button class="nav-button" data-section="post-job-section">Post a Job</button>
+                <button class="nav-button" data-section="applicants-section">Applicants</button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p id="recruiter-name">Recruiter</p>
+                <button id="logout-button" class="logout-button">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Recruiter Dashboard</h1>
+                    <p>Manage jobs and track your applicants.</p>
+                </div>
+            </header>
+
+            <div id="login-section" class="login-section">
+                <h2>Recruiter Login</h2>
+
+                <input type="text" id="username" placeholder="Username">
+                <input type="password" id="password" placeholder="Password">
+
+                <button id="login-button">Login</button>
+                <p id="login-message"></p>
+                <p class="register-link">
+                    New to SkillGap?
+                    <a href="recruiter-register.html">Create Recruiter Account</a>
+                </p>
+            </div>
+
+            <div id="dashboard-content" hidden>
+
+                <section id="dashboard-section" class="content-section">
+                    <h2>Overview</h2>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <p>Total Jobs</p>
+                            <h3 id="total-jobs">0</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Total Applicants</p>
+                            <h3 id="total-applicants">0</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Shortlisted</p>
+                            <h3 id="total-shortlisted">0</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Selected</p>
+                            <h3 id="total-selected">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Recent Jobs</h3>
+                        <div id="recent-jobs"></div>
+                    </div>
+                </section>
+
+                <section id="jobs-section" class="content-section" hidden>
+                    <h2>My Jobs</h2>
+                    <div id="jobs-container"></div>
+                </section>
+
+                <section id="post-job-section" class="content-section" hidden>
+                    <h2>Post a Job</h2>
+
+                    <div id="company-verification-status">
+                        Company verification: Loading...
+                    </div>
+
+                    <form id="job-form">
+                        <input type="hidden" id="job-id">
+
+                        <label for="job-title">Job Title</label>
+                        <input type="text" id="job-title" required>
+
+                        <label for="job-description">Job Description</label>
+                        <textarea id="job-description" rows="5" required></textarea>
+
+                        <label for="job-location">Location</label>
+                        <input type="text" id="job-location">
+
+                        <div class="form-group">
+                            <label for="job-company">Company</label>
+                            <select id="job-company" required>
+                                <option value="">Select Company</option>
+                            </select>
+                        </div>
+
+                        <label for="job-experience">Experience Required (Years)</label>
+                        <input type="number" id="job-experience">
+
+                        <label for="job-salary">Salary Range</label>
+                        <input type="text" id="job-salary">
+
+                        <button type="submit" id="save-job-button">Post Job</button>
+                        <button type="button" id="cancel-edit-button" hidden>Cancel Edit</button>
+
+                        <p id="job-message"></p>
+                    </form>
+                </section>
+
+                <section id="applicants-section" class="content-section" hidden>
+                    <h2>Applicants</h2>
+                    <div class="stat-card">
+                        <h3>Pending Applications</h3>
+                        <p id="total-pending">0</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3>Rejected Applications</h3>
+                        <p id="total-rejected">0</p>
+                    </div>
+
+
+                    <div class="applicant-filters">
+                        <input
+                            type="text"
+                            id="applicant-search"
+                            placeholder="Search by candidate name or email..."
+                        >
+                    
+                        <select id="applicant-status-filter">
+                            <option value="all">All Applications</option>
+                            <option value="applied">Applied</option>
+                            <option value="shortlisted">Shortlisted</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="selected">Selected</option>
+                        </select>
+                    </div>
+
+                    <div id="applicants-container">
+                        <p>Select a job to view applicants.</p>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="./recruiter.js"></script>
+</body>
+
+</html>

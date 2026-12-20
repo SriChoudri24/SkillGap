@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillGap | Candidate Dashboard</title>
+    <link rel="stylesheet" href="candidate.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="#" class="brand">Skill<span>Gap</span></a>
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard-section" class="nav-link active">
+                <span>⌂</span> Dashboard
+            </a>
+            <a href="#jobs-section" class="nav-link">
+                <span>⌕</span> Find Jobs
+            </a>
+            <a href="#applications-section" class="nav-link">
+                <span>▤</span> My Applications
+            </a>
+            <a href="#ai-section" class="nav-link">
+                <span>✧</span> AI Career Assistant
+            </a>
+            <a href="#profile-section" class="nav-link">
+                <span>◎</span> My Profile
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span class="note-icon">✦</span>
+                <p>Build your skills.<br>Find your next opportunity.</p>
+            </div>
+            <button id="logout-button" class="logout-button">Log out</button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">CANDIDATE WORKSPACE</p>
+                <h1>Your career starts here.</h1>
+            </div>
+            <a href="#profile-section" class="profile-shortcut">My Profile <span>→</span></a>
+        </header>
+
+        <section id="dashboard-section" class="welcome-section">
+            <div>
+                <p class="eyebrow">YOUR NEXT CHAPTER</p>
+                <h2>Find a role that moves you forward.</h2>
+                <p>Explore opportunities, track applications and get help from your AI career assistant.</p>
+            </div>
+            <div class="welcome-decoration">SG</div>
+        </section>
+
+        <!-- LOGIN -->
+        <section id="login-section" class="panel login-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ACCOUNT ACCESS</p>
+                    <h2>Welcome back</h2>
+                    <p>Log in to apply for jobs and manage your profile.</p>
+                </div>
+            </div>
+
+            <div class="login-fields">
+                <input type="text" id="username" placeholder="Username" autocomplete="username">
+                <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+                <button id="login-button" class="primary-button">Log in</button>
+            </div>
+            <p id="login-message" class="message"></p>
+        </section>
+
+        <!-- JOBS -->
+        <section id="jobs-section" class="content-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">OPPORTUNITIES</p>
+                    <h2>Explore jobs</h2>
+                    <p>Discover opportunities that match your career goals.</p>
+                </div>
+                <button id="fetch-jobs-button" class="primary-button">Refresh jobs</button>
+            </div>
+
+            <div id="jobs-container" class="jobs-panel">
+                <div id="jobs-list" class="jobs-grid"></div>
+            </div>
+        </section>
+
+        <!-- AI ASSISTANT -->
+        <section id="ai-section" class="content-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">POWERED BY AI</p>
+                    <h2>Your career assistant</h2>
+                    <p>Ask questions, improve your skills and prepare for interviews.</p>
+                </div>
+                <span class="ai-status"><span></span> AI Assistant</span>
+            </div>
+
+            <div class="ai-panel">
+                <div class="ai-welcome">
+                    <div class="ai-symbol">✧</div>
+                    <h3>What can I help you with?</h3>
+                    <p>Ask about Python, Django, interviews or your career path.</p>
+                </div>
+
+                <div id="response" class="ai-response"></div>
+
+                <div id="loading" class="loading-message" style="display: none;">
+                    AI is thinking...
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" id="message" placeholder="Message your AI career assistant...">
+                    <button id="send-button" class="send-button" aria-label="Send message">↑</button>
+                </div>
+                <p class="chat-disclaimer">AI responses may not always be accurate. Review important information.</p>
+            </div>
+        </section>
+
+        <!-- APPLICATIONS -->
+        <section id="applications-section" class="content-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">APPLICATION TRACKER</p>
+                    <h2>My applications</h2>
+                    <p>Keep track of your job application progress.</p>
+                </div>
+                <button id="my-applications-button" class="secondary-button">
+                    Refresh applications
+                </button>
+            </div>
+
+            <div id="applications-container" class="applications-panel"></div>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profile-section" class="content-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR INFORMATION</p>
+                    <h2>Candidate profile</h2>
+                    <p>Keep your details and skills up to date.</p>
+                </div>
+            </div>
+
+            <div class="panel profile-panel">
+                <form id="profile-form">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="profile-phone">Phone number</label>
+                            <input type="text" id="profile-phone" placeholder="Your phone number">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="profile-location">Location</label>
+                            <input type="text" id="profile-location" placeholder="Your location">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="profile-experience">Experience (years)</label>
+                            <input type="number" id="profile-experience" placeholder="Years of experience">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="profile-education">Education</label>
+                            <input type="text" id="profile-education" placeholder="Your education">
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="profile-skills">Skills</label>
+                            <select id="profile-skills" multiple></select>
+                            <small>Hold Ctrl (Windows) or Command (Mac) to select multiple skills.</small>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-button">Save profile</button>
+                </form>
+                <p id="profile-message" class="message"></p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span>SkillGap</span> — Your next opportunity starts with one step.
+        </footer>
+
+    </main>
+</div>
+
+<script src="candidate.js"></script>
+</body>
+</html>
