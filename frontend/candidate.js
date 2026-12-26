@@ -166,18 +166,18 @@ async function login() {
 // LOAD CANDIDATE DASHBOARD
 
 async function loadCandidateDashboard() {
-    document.getElementById("login-section").hidden = true;
-
     try {
-        await displayJobs();
         await loadProfile();
+        await displayJobs();
+        await displayApplications();
+
+        document.getElementById("login-section").hidden = true;
 
     } catch (error) {
         console.error("Dashboard loading error:", error);
 
-        if (!localStorage.getItem("access")) {
-            document.getElementById("login-section").hidden = false;
-        }
+        document.getElementById("login-section").hidden = false;
+        loginMessage.textContent = error.message;
     }
 }
 
@@ -496,7 +496,11 @@ function responseElementAppend(element) {
 
 async function loadProfile() {
     const profile = await authenticatedRequest("/candidate/profile/");
-    const skills = await authenticatedRequest("/skill/");
+    const skillData = await authenticatedRequest("/skill/");
+
+    const skills = Array.isArray(skillData)
+        ? skillData
+        : skillData.results || [];
 
     document.getElementById("profile-phone").value =
         profile.phone || "";
@@ -519,7 +523,6 @@ async function loadProfile() {
 
         option.value = skill.id;
         option.textContent = skill.name;
-
         option.selected = (profile.skills || []).includes(skill.id);
 
         skillSelect.appendChild(option);
